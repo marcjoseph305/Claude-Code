@@ -68,13 +68,18 @@ def get_garmin_hrv(date: str = None) -> str:
 
 
 @mcp.tool()
-def export_hrv_to_apple_health(dates: list[str] = None, output_filename: str = "garmin_hrv.xml") -> str:
-    """Fetch Garmin HRV for one or more dates and write an Apple Health XML import file.
-    dates: list of YYYY-MM-DD strings; defaults to today if omitted.
+def export_hrv_to_apple_health(days: int = None, dates: list[str] = None, output_filename: str = "garmin_hrv.xml") -> str:
+    """Fetch Garmin HRV and write an Apple Health XML import file.
+    days: number of past days to export (e.g. 730 for ~2 years). Preferred for ranges.
+    dates: explicit list of YYYY-MM-DD strings. Used when days is not set; defaults to today.
     output_filename: name of the output .xml file (default: garmin_hrv.xml).
     Import on macOS: `open garmin_hrv.xml`. iPhone: AirDrop or iCloud Drive the file.
     """
-    dates = dates or [datetime.date.today().isoformat()]
+    if days:
+        today = datetime.date.today()
+        dates = [(today - datetime.timedelta(days=i)).isoformat() for i in range(days)]
+    else:
+        dates = dates or [datetime.date.today().isoformat()]
     garmin = _get_garmin()
     hrv_records = [garmin.get_hrv(date=d) for d in dates]
     hrv_records = [r for r in hrv_records if not r.get("error")]

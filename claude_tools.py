@@ -93,17 +93,22 @@ TOOLS = [
     {
         "name": "export_hrv_to_apple_health",
         "description": (
-            "Fetch Garmin HRV data for one or more days and export it as an Apple Health XML file "
+            "Fetch Garmin HRV data and export it as an Apple Health XML file "
             "that can be imported into the iOS/macOS Health app. "
+            "Specify either 'days' (e.g. 730 for 2 years) or an explicit 'dates' list. "
             "Returns the output filename and the number of records written."
         ),
         "input_schema": {
             "type": "object",
             "properties": {
+                "days": {
+                    "type": "integer",
+                    "description": "Number of past days to export (e.g. 730 for ~2 years). Use this instead of 'dates' for ranges.",
+                },
                 "dates": {
                     "type": "array",
                     "items": {"type": "string"},
-                    "description": "List of dates in YYYY-MM-DD format to export. Defaults to today.",
+                    "description": "Explicit list of dates in YYYY-MM-DD format. Use for specific dates; prefer 'days' for ranges.",
                 },
                 "output_filename": {
                     "type": "string",
@@ -129,7 +134,11 @@ def execute_tool(tool_name: str, tool_input: dict, garmin: GarminClient) -> str:
         result = garmin.get_hrv(date=tool_input.get("date"))
     elif tool_name == "export_hrv_to_apple_health":
         import datetime
-        dates = tool_input.get("dates") or [datetime.date.today().isoformat()]
+        if tool_input.get("days"):
+            today = datetime.date.today()
+            dates = [(today - datetime.timedelta(days=i)).isoformat() for i in range(tool_input["days"])]
+        else:
+            dates = tool_input.get("dates") or [datetime.date.today().isoformat()]
         output = tool_input.get("output_filename", "garmin_hrv.xml")
         hrv_records = [garmin.get_hrv(date=d) for d in dates]
         hrv_records = [r for r in hrv_records if not r.get("error")]
