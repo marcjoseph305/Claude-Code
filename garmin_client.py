@@ -74,6 +74,30 @@ class GarminClient:
         except Exception as e:
             return {"error": str(e), "date": date}
 
+    def get_hrv(self, date: str = None) -> dict:
+        date = date or self._today()
+        try:
+            data = self.client.get_hrv_data(date)
+            summary = data.get("hrvSummary", {})
+            readings = data.get("hrvReadings", [])
+            return {
+                "date": date,
+                "last_night_avg_ms": summary.get("lastNight"),
+                "last_night_5min_high_ms": summary.get("lastNight5MinHigh"),
+                "weekly_avg_ms": summary.get("weeklyAvg"),
+                "status": summary.get("status"),
+                "baseline_low_ms": summary.get("baseline", {}).get("balancedLow"),
+                "baseline_high_ms": summary.get("baseline", {}).get("balancedUpper"),
+                "start_time_local": summary.get("startTimestampLocal"),
+                "end_time_local": summary.get("endTimestampLocal"),
+                "readings": [
+                    {"time": r.get("readingTime"), "hrv_ms": r.get("hrvValue")}
+                    for r in readings
+                ],
+            }
+        except Exception as e:
+            return {"error": str(e), "date": date}
+
     def get_activities(self, limit: int = 5) -> list:
         try:
             activities = self.client.get_activities(0, limit)

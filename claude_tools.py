@@ -1,5 +1,6 @@
 import json
 
+from apple_health_export import hrv_to_apple_health_xml
 from garmin_client import GarminClient
 
 TOOLS = [
@@ -71,6 +72,47 @@ TOOLS = [
             "required": [],
         },
     },
+    {
+        "name": "get_garmin_hrv",
+        "description": (
+            "Retrieve the user's nightly HRV (Heart Rate Variability) data from Garmin Connect for a given date. "
+            "Returns last-night average HRV in ms, weekly average, HRV status (BALANCED/UNBALANCED/LOW/POOR), "
+            "baseline range, and individual 5-minute readings captured during sleep."
+        ),
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "date": {
+                    "type": "string",
+                    "description": "Date in YYYY-MM-DD format (the morning woken up). Defaults to today if not provided.",
+                }
+            },
+            "required": [],
+        },
+    },
+    {
+        "name": "export_hrv_to_apple_health",
+        "description": (
+            "Fetch Garmin HRV data for one or more days and export it as an Apple Health XML file "
+            "that can be imported into the iOS/macOS Health app. "
+            "Returns the output filename and the number of records written."
+        ),
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "dates": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "List of dates in YYYY-MM-DD format to export. Defaults to today.",
+                },
+                "output_filename": {
+                    "type": "string",
+                    "description": "Name of the output XML file. Defaults to 'garmin_hrv.xml'.",
+                },
+            },
+            "required": [],
+        },
+    },
 ]
 
 
@@ -83,6 +125,26 @@ def execute_tool(tool_name: str, tool_input: dict, garmin: GarminClient) -> str:
         result = garmin.get_heart_rate(date=tool_input.get("date"))
     elif tool_name == "get_garmin_workouts":
         result = garmin.get_activities(limit=tool_input.get("limit", 5))
+    elif tool_name == "get_garmin_hrv":
+        result = garmin.get_hrv(date=tool_input.get("date"))
+    elif tool_name == "export_hrv_to_apple_health":
+        import datetime
+        dates = tool_input.get("dates") or [datetime.date.today().isoformat()]
+        output = tool_input.get("output_filename", "garmin_hrv.xml")
+        hrv_records = [garmin.get_hrv(date=d) for d in dates]
+        hrv_records = [r for r in hrv_records if not r.get("error")]
+        if not hrv_records:
+            result = {"error": "No HRV data available for the requested dates."}
+        else:
+            path, count = hrv_to_apple_health_xml(hrv_records, output)
+            result = {
+                "output_file": path,
+                "records_written": count,
+                "import_instructions": (
+                    "macOS: run `open " + path + "` and the Health app will open the file. "
+                    "iPhone/iPad: AirDrop or save to iCloud Drive, then tap the file to open in Health."
+                ),
+            }
     else:
         result = {"error": f"Unknown tool: {tool_name}"}
 

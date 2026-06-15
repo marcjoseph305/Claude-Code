@@ -1,9 +1,11 @@
+import datetime
 import json
 import os
 
 from dotenv import load_dotenv
 from mcp.server.fastmcp import FastMCP
 
+from apple_health_export import hrv_to_apple_health_xml
 from garmin_client import GarminClient
 
 load_dotenv()
@@ -53,6 +55,40 @@ def get_garmin_workouts(limit: int = 5) -> str:
     limit: number of recent activities to return, defaults to 5.
     """
     return json.dumps(_get_garmin().get_activities(limit=limit), default=str)
+
+
+@mcp.tool()
+def get_garmin_hrv(date: str = None) -> str:
+    """Get nightly HRV (Heart Rate Variability) from Garmin Connect.
+    Returns last-night average ms, weekly avg, status (BALANCED/UNBALANCED/LOW/POOR),
+    baseline range, and individual 5-min readings captured during sleep.
+    date: YYYY-MM-DD format (morning woken up), defaults to today.
+    """
+    return json.dumps(_get_garmin().get_hrv(date=date), default=str)
+
+
+@mcp.tool()
+def export_hrv_to_apple_health(dates: list[str] = None, output_filename: str = "garmin_hrv.xml") -> str:
+    """Fetch Garmin HRV for one or more dates and write an Apple Health XML import file.
+    dates: list of YYYY-MM-DD strings; defaults to today if omitted.
+    output_filename: name of the output .xml file (default: garmin_hrv.xml).
+    Import on macOS: `open garmin_hrv.xml`. iPhone: AirDrop or iCloud Drive the file.
+    """
+    dates = dates or [datetime.date.today().isoformat()]
+    garmin = _get_garmin()
+    hrv_records = [garmin.get_hrv(date=d) for d in dates]
+    hrv_records = [r for r in hrv_records if not r.get("error")]
+    if not hrv_records:
+        return json.dumps({"error": "No HRV data available for the requested dates."})
+    path, count = hrv_to_apple_health_xml(hrv_records, output_filename)
+    return json.dumps({
+        "output_file": path,
+        "records_written": count,
+        "import_instructions": (
+            f"macOS: run `open {path}` and Health app will open the file. "
+            "iPhone/iPad: AirDrop or save to iCloud Drive, then tap to open in Health."
+        ),
+    })
 
 
 if __name__ == "__main__":
