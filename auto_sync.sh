@@ -1,20 +1,21 @@
 #!/bin/bash
-# Daily Garmin HRV → Apple Health sync script.
-# Run by launchd (see install_macos.sh to set up the schedule).
+# Daily Garmin HRV → Apple Health sync. Run by launchd (see install_macos.sh).
 
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PYTHON="$SCRIPT_DIR/.venv/bin/python3"
 LOG="$SCRIPT_DIR/hrv_sync.log"
 XML="$SCRIPT_DIR/garmin_hrv_daily.xml"
 
 {
   echo "=== $(date) ==="
   cd "$SCRIPT_DIR"
-  python3 sync_hrv.py --days 1 --output "$XML"
+  "$PYTHON" sync_hrv.py --days 1 --output "$XML"
 
-  # Auto-import into Apple Health (opens silently if Health app is not running)
   if [ -f "$XML" ]; then
+    # On macOS Sonoma+, opening the XML imports it into the Health app automatically,
+    # which then syncs to iPhone via iCloud.
     open "$XML"
     echo "Imported $XML into Apple Health."
   fi
