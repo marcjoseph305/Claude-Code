@@ -33,11 +33,15 @@ if claude -p --help 2>&1 | grep -q -- '--max-turns'; then
   CLAUDE_ARGS+=(--max-turns "$MAX_TURNS")
 fi
 
+HEAD_BEFORE="$(git rev-parse HEAD)"
+
 claude "${CLAUDE_ARGS[@]}" > "$LOG" 2>&1 || echo "RUN FAILED: $PROMPT_NAME $(date)" >> "$REPO/logs/failures.log"
 
-# Guard against silent empty runs: exit 0 with no commit = failure.
-# Scoped to this directory (`-- .`) because wealth-ops lives inside a
-# larger repo that may have unrelated commits landing at the same time.
-if ! git log --since="2 hours ago" --oneline -- . | grep -q .; then
+# Guard against silent empty runs: exit 0 with no commit = failure. Compares
+# HEAD before/after rather than a `git log --since` time window — the time
+# window raced against filesystem/clock granularity in testing and produced
+# false positives even when the run committed successfully.
+HEAD_AFTER="$(git rev-parse HEAD)"
+if [ "$HEAD_BEFORE" = "$HEAD_AFTER" ]; then
   echo "SILENT FAILURE (no commit): $PROMPT_NAME $(date)" >> "$REPO/logs/failures.log"
 fi
