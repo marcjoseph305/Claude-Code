@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.wealthops.sunday-compiler</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>{{REPO}}/bin/run-loop.sh</string>
+    <string>sunday-compiler</string>
+    <string>15</string>
+    <string>1.00</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key>
+    <integer>0</integer>
+    <key>Hour</key>
+    <integer>6</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>WorkingDirectory</key>
+  <string>{{REPO}}</string>
+  <key>StandardOutPath</key>
+  <string>{{REPO}}/logs/launchd/sunday-compiler.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>{{REPO}}/logs/launchd/sunday-compiler.err.log</string>
+  {{ENV_BLOCK}}
+</dict>
+</plist>
