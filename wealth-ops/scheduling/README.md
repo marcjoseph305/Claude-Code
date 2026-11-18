@@ -42,6 +42,20 @@ and shift the times in the four `.plist` files here if anything collides
 (the GenTake conversation mentioned ~02:00 — 02:30/03:15 for these jobs
 assumes it's short-lived; verify and adjust).
 
+## Laptops: keep it awake for the jobs
+
+launchd jobs don't run while the Mac is asleep. A missed calendar job runs
+once when the Mac next wakes, so a closed MacBook will run them in the
+morning instead of overnight. To run them on time, leave it plugged in and
+schedule a wake just before the first job:
+
+```
+sudo pmset repeat wakeorpoweron MTWRFSU 02:25:00
+```
+
+(`pmset -g sched` shows it; `sudo pmset repeat cancel` removes it.) A wake
+on battery with the lid closed isn't reliable, so keep it on power overnight.
+
 ## Running it
 
 ```
