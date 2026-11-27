@@ -45,3 +45,7 @@ HEAD_AFTER="$(git rev-parse HEAD)"
 if [ "$HEAD_BEFORE" = "$HEAD_AFTER" ]; then
   echo "SILENT FAILURE (no commit): $PROMPT_NAME $(date)" >> "$REPO/logs/failures.log"
 fi
+
+# The run log is written after the agent's own commit, so commit it here.
+git add "$LOG" logs/failures.log 2>/dev/null || git add "$LOG"
+git commit -q -m "logs: $PROMPT_NAME run $(date +%Y-%m-%d)" -- logs/ || true
