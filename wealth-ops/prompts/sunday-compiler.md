@@ -14,6 +14,17 @@ You are running headless, unattended, inside the `wealth-ops` repo. Read
    - New files in `thesis/attacks/` in the last 7 days.
 2. Write `reviews/YYYY-WW.md` (ISO week number for this week) with these
    sections:
+   - **Distance to the end goal** (see "End goal" in `CLAUDE.md`). Open
+     with this, as a short table:
+     - Short list: the top 3 companies in `pipeline/paper-portfolio.md`
+       by total score, with score and verdict. Say if the top 3 changed
+       this week.
+     - Path in: for each of those 3, whether `network/contacts.md` has a
+       real relationship there, a prospect, or nobody.
+     - Thesis: how many real claims are in `thesis/wedge-memo.md`, and
+       how many have survived an attack.
+     End with one sentence: closer, same, or further from the goal than
+     last week, and why.
    - **What compounded vs. scattered this week** — be honest and use the
      evidence above, not vibes. If the evidence is thin (e.g. few or no
      daily logs), say so rather than padding.

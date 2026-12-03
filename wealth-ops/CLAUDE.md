@@ -6,6 +6,21 @@ prompt in `prompts/`, and the files already in this repo are the entire
 context for that run. Write outputs assuming the reader has exactly that
 much information.
 
+## End goal
+
+Everything here serves one outcome: **the operator takes a senior (VP)
+role at a Series A–B company in AI-workforce / vertical-ops that they
+underwrote rigorously, on equity terms where 0.5–1.5% could plausibly be
+worth $5M+ at exit.** The portfolio picks the company, the thesis is the
+edge that gets the operator hired and lets them judge founders, and the
+network gets them in the door.
+
+Inferred from BOOTSTRAP.md and the rubric. The timeline and the
+alternative paths are not yet stated by the operator; don't invent them.
+Judge every output by whether it moves the operator closer to a short
+list of companies, a believable thesis, and a warm path into each company
+on that list.
+
 ## Purpose
 
 This repo supports three workstreams for a long-term career/wealth plan:
@@ -53,6 +68,9 @@ act outside this repo.**
 - Every run that touches the repo ends with a git commit. Uncommitted work
   from a headless run is invisible to the operator and to every future run
   — always commit before exiting.
+- `thesis/wedge-memo.md` belongs to the operator. Agents never edit it.
+  `thesis/candidate-claims.md` holds Claude's draft claims; they are not
+  the thesis until the operator copies them into the memo.
 - Raw research notes (full detail, working notes, discarded candidates) go
   in `pipeline/raw/`; the portfolio table itself stays terse — one row per
   company.
