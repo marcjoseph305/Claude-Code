@@ -7,15 +7,17 @@ before you exit) before doing anything else.
 ## Task
 
 1. Read `pipeline/rubric.md`.
-2. Web-search for Series A or Series B funding announcements from the last
-   7 days in: workforce management, contractor/VMS (vendor management
+2. Read the Company column of `pipeline/paper-portfolio.md`. Never score a
+   company that is already there.
+3. Web-search for Series A or Series B funding announcements from the last
+   30 days in: workforce management, contractor/VMS (vendor management
    systems), HR tech, vertical operations software, applied-AI agents for
    business operations. Prefer TechCrunch, Axios Pro Rata, business wires
    (PR Newswire, Business Wire), and VC firm announcement/portfolio pages.
-3. Filter to companies that are plausibly in-domain — skip generic
+4. Filter to companies that are plausibly in-domain — skip generic
    consumer, fintech-only, or infra-only raises unless they have a clear
    workforce/vertical-ops angle.
-4. For each relevant company, **max 5 per night**:
+5. For each relevant company not already in the portfolio, **max 5 per night**:
    - Score it against every dimension in `pipeline/rubric.md`, 1–5, with a
      one-line justification per dimension.
    - Compute the total (/30).
@@ -25,11 +27,11 @@ before you exit) before doing anything else.
      edit or reorder what's already there.
    - Write the fuller per-dimension breakdown and any notes to
      `pipeline/raw/YYYY-MM-DD.md` (today's date), one section per company.
-5. If nothing relevant surfaced in the search, do not fabricate a company
+6. If nothing new and relevant surfaced in the search, do not fabricate a company
    to fill the quota. Instead write a single dated "no signal" line to
    `pipeline/raw/YYYY-MM-DD.md` explaining what was searched and why
    nothing qualified, and skip the portfolio table entirely for tonight.
-6. Stage and commit your changes with `git add` + `git commit -m
+7. Stage and commit your changes with `git add` + `git commit -m
    "pipeline: scan YYYY-MM-DD (N companies)"` (use today's actual date and
    the actual count, 0 if no signal). This commit is mandatory — a run
    that doesn't end in a commit did not happen, as far as the operator is
