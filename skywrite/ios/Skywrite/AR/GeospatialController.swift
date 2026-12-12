@@ -149,8 +149,12 @@ final class GeospatialController: NSObject, ObservableObject {
 
   private func setUpGARSession() {
     guard garSession == nil else { return }
+    guard let apiKey = AppConfig.arcoreAPIKey else {
+      localization = .blocked("Add ARCORE_API_KEY to Config.xcconfig to see the sky. Groups and Nearby work without it.")
+      return
+    }
     do {
-      let session = try GARSession(apiKey: AppConfig.arcoreAPIKey, bundleIdentifier: nil)
+      let session = try GARSession(apiKey: apiKey, bundleIdentifier: nil)
       guard session.isGeospatialModeSupported(.enabled) else {
         localization = .blocked("This iPhone doesn't support ARCore Geospatial.")
         return

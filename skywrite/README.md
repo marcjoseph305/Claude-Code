@@ -29,7 +29,24 @@ Geo-anchored AR messages in the sky, shared with private groups. iOS first.
 4. Billboard messages are rotated toward the camera every frame; fixed ones use the anchor's stored heading. Text is scaled with distance so it stays readable.
 5. All access control lives in Postgres RLS: you only ever receive messages from groups you belong to, that haven't expired, from people you haven't blocked.
 
-## Setup
+## Quick start: everything on your Mac (free)
+
+Needs: a Mac with Xcode, [Homebrew](https://brew.sh), Docker Desktop or OrbStack running, an iPhone on the same Wi-Fi.
+
+```sh
+cd skywrite && ./scripts/dev-up.sh
+```
+
+This installs the Supabase CLI and XcodeGen, starts the backend in Docker (migrations apply automatically), writes `ios/Config/Config.xcconfig` pointing at `http://<your-mac>.local:54321`, generates the Xcode project and opens it. Then:
+
+1. Xcode → Signing & Capabilities → Team: your Apple ID (a free one works; the app must be reinstalled every 7 days).
+2. iPhone: Settings → Privacy & Security → Developer Mode on. Plug it in, select it, Run.
+3. On first launch allow Local Network, then tap **Dev sign-in** (debug builds only; anonymous user, no Apple account needed).
+4. For the AR sky: put a Google Cloud API key with the ARCore API enabled in `ARCORE_API_KEY`. Groups and Nearby work without it.
+
+Backend dashboard: http://127.0.0.1:54323. Stop with `supabase stop`. The Mac must be on and awake for the phone to reach it.
+
+## Hosted setup (when you're ready to share beyond your Wi-Fi)
 
 ### 1. Supabase
 

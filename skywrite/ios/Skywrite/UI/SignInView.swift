@@ -27,6 +27,18 @@ struct SignInView: View {
         .frame(height: 54)
         .clipShape(RoundedRectangle(cornerRadius: 14))
 
+        #if DEBUG
+          Button {
+            Task { await session.devSignIn() }
+          } label: {
+            Text("Dev sign-in (local testing)")
+              .font(.subheadline.weight(.semibold))
+              .frame(maxWidth: .infinity, minHeight: 44)
+              .overlay(RoundedRectangle(cornerRadius: 14).stroke(Theme.border))
+          }
+          .foregroundStyle(Theme.muted)
+        #endif
+
         Text("Phone number (optional): find friends from contacts")
           .font(.footnote).foregroundStyle(Theme.muted).padding(.top, 8)
         TextField("+1 (303) 555-0123", text: $phone)

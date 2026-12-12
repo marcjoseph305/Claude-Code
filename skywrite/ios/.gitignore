@@ -1,7 +1,6 @@
 Config/Config.xcconfig
 Skywrite.xcodeproj/
 Skywrite/Info.plist
-Skywrite/Skywrite.entitlements
 xcuserdata/
 DerivedData/
 .build/

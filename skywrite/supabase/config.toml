@@ -1,0 +1,28 @@
+# Local development stack: `supabase start` (needs Docker). Migrations in ./migrations apply automatically.
+project_id = "skywrite"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:3000"
+# Lets the DEBUG "dev sign-in" button work without an Apple Developer Program membership.
+enable_anonymous_sign_ins = true
+
+# Enable once you have a paid Apple developer account; client_id = your bundle ID.
+[auth.external.apple]
+enabled = false
+client_id = "app.skywrite.ios"
+secret = ""

@@ -73,6 +73,18 @@ final class SessionStore: ObservableObject {
       .execute()
   }
 
+  #if DEBUG
+    /// Local development without a paid Apple developer account: an anonymous Supabase user.
+    func devSignIn() async {
+      errorMessage = nil
+      do {
+        _ = try await supabase.auth.signInAnonymously()
+      } catch {
+        errorMessage = "Dev sign-in failed. Is the backend on your Mac running? \(error.localizedDescription)"
+      }
+    }
+  #endif
+
   func signOut() async {
     try? await supabase.auth.signOut()
   }

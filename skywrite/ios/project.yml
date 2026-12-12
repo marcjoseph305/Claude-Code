@@ -26,12 +26,9 @@ targets:
       Release: Config/Config.xcconfig
     settings:
       base:
-        CODE_SIGN_ENTITLEMENTS: Skywrite/Skywrite.entitlements
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
-    entitlements:
-      path: Skywrite/Skywrite.entitlements
-      properties:
-        com.apple.developer.applesignin: [Default]
+    # Entitlements (Sign in with Apple) come from CODE_SIGN_ENTITLEMENTS in Config.xcconfig,
+    # so a free Apple ID can build without them.
     info:
       path: Skywrite/Info.plist
       properties:
@@ -42,7 +39,11 @@ targets:
         UIUserInterfaceStyle: Dark
         NSCameraUsageDescription: Skywrite uses the camera to show messages anchored in the sky around you.
         NSLocationWhenInUseUsageDescription: Skywrite uses your precise location to place and find sky messages near you.
+        SUPABASE_SCHEME: $(SUPABASE_SCHEME)
         SUPABASE_HOST: $(SUPABASE_HOST)
+        NSLocalNetworkUsageDescription: In development, Skywrite talks to a server on your Mac over Wi-Fi.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
         SUPABASE_ANON_KEY: $(SUPABASE_ANON_KEY)
         ARCORE_API_KEY: $(ARCORE_API_KEY)
         CFBundleURLTypes:
