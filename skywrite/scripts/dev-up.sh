@@ -13,9 +13,20 @@ die() { printf '\n\033[1;31m%s\033[0m\n' "$*"; exit 1; }
 [[ "$(uname)" == "Darwin" ]] || die "Run this on your Mac."
 command -v brew >/dev/null || die "Install Homebrew first: https://brew.sh"
 
+export HOMEBREW_NO_AUTO_UPDATE=1 NONINTERACTIVE=1
+# OrbStack's docker CLI may not be on PATH in non-login shells.
+[[ -d "$HOME/.orbstack/bin" ]] && export PATH="$HOME/.orbstack/bin:$PATH"
+
 say "Installing tools (supabase CLI, xcodegen) if missing"
-command -v supabase >/dev/null || brew install supabase/tap/supabase
-command -v xcodegen >/dev/null || brew install xcodegen
+command -v xcodegen >/dev/null || brew install xcodegen </dev/null
+# Homebrew refuses the supabase formula when Command Line Tools are outdated; npx always works.
+if command -v supabase >/dev/null; then
+  supabase() { command supabase "$@"; }
+elif command -v npx >/dev/null; then
+  supabase() { npx -y supabase "$@"; }
+else
+  brew install supabase/tap/supabase </dev/null || die "Install Node (brew install node) or the supabase CLI, then re-run."
+fi
 
 docker info >/dev/null 2>&1 || die "Docker isn't running. Install/open Docker Desktop or OrbStack, then re-run."
 
