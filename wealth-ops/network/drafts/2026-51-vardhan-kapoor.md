@@ -1,0 +1,19 @@
+# Outreach 2026-W51: Vardhan Kapoor (Firstwork), first touch
+
+**Why this person, why now.** `network/contacts.md` still has no real relationships (every row is `prospect`), so step 2 applies. Probook (25) and Vitalize (23) already have drafts (`2026-49-george-eliadis.md`, `2026-50-veeraj-shah.md`). Firstwork and Miter tie next at 22/30. Firstwork goes first: it appears first in the table, it has the higher Wedge (5) and Equity (4) scores, and its equity math is the cheapest in the batch, which fits the 0.5–1.5% → $5M+ end goal best (`pipeline/raw/2026-12-03.md`). Vardhan Kapoor is co-founder and CEO, and Shubham Choudhary is co-founder and CTO. Firstwork's own site lists Kapoor that way ([firstwork.com/about-us](https://www.firstwork.com/about-us)), as do [YC](https://www.ycombinator.com/companies/firstwork) and [Firstwork's Series A post](https://www.firstwork.com/post/firstwork-raises-15m-series-a-to-scale-applied-ai-for-frontline-workforce-operations). Search excerpts give his background as APAC lead at Remitly and strategy at Deliveroo. Firstwork raised a $15M Series A in October 2026, led by Earlybird, with Legion VC, Deel Ventures, Gradient and YC ([Staffing Industry Analysts](https://www.staffingindustry.com/news/global-daily-news/firstwork-lands-15m-funding-round-weeks-after-shark-tank-styled-win-at-sia-event)). It claims that 150k+ frontline workers a month start through it, with Deel, Job&Talent and Relay as customers ([Earlybird](https://earlybird.com/companies/firstwork); company claim, not verified). Why now: Firstwork is hiring senior non-engineering roles post-A, including a [VP Marketing](https://www.ycombinator.com/companies/firstwork/jobs/42HB5F6-vp-marketing) and a [PM, Communications](https://www.ycombinator.com/companies/firstwork/jobs/BL0JX0C-product-manager-communications). That means the leadership bench is being built right now, and a VP-level product seat could follow. End-goal link: a founder conversation tests the rubric's weakest dimensions for Firstwork. Founder is a placeholder 3 because operating depth was unverified, and Incumbent is 3 because Workday now owns Paradox ([Workday](https://newsroom.workday.com/2025-10-01-Workday-Completes-Acquisition-of-Paradox)). The conversation also opens a warm path into the cheapest-entry company on the list.
+
+**Caveats for the operator.** Names, roles and prior employers come from search-result excerpts of the pages above, not a full page read. Open the About page before sending. Sources disagree on HQ (San Francisco vs. New York) and on Choudhary's exact title. The delivery channel (LinkedIn or email) was not looked up. The "where agents break" claims in the note are the operator's point of view, not sourced facts about Firstwork. Miter (22) is next in line for W52 if this one isn't sent.
+
+---
+
+**Subject:** The exception queue in frontline onboarding
+
+Vardhan,
+
+Congrats on the Earlybird round. Owning the stretch between "hired" and "first shift", and not the whole HCM, is a sharp wedge. It's also the part the big suites have always treated as someone else's problem.
+
+I run product in workforce-management SaaS. My working view is that agents handle the clean path fine: collecting documents, running checks, setting up payroll. Where they break is the exception queue. Think of an expired right-to-work document found two days before a start, a background check that comes back ambiguous, or a worker placed by a staffing agency whose compliance requirements differ by country and by client. Whoever resolves those without a human in the loop ends up owning the workforce record. That's also the piece Workday/Paradox can't easily reach from the hiring side.
+
+I'd like to compare notes on where you draw the line today between what the agent decides and what goes to an ops person. Would you have 20 minutes in the next few weeks?
+
+[Operator name]
